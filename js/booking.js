@@ -125,8 +125,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var P = null; // lib/pricing.js（動態載入，前後端共用）
   var PHOTOS = {}; // lib/sitePhotos.js：各營位實景照片張數
-  var VIDEOS = [], SIGNS = []; // lib/siteVideos.js：有範圍影片／營位牌照片的營位
-  var VIDEO_VER = "20261126a";
+  var VIDEOS = [], SIGNS = [], NO_MAT = []; // lib/siteVideos.js：有範圍影片／營位牌照片的營位
+  var VIDEO_VER = "20261129a";
   var previewId = null; // 點到「已被預訂」的營位時，只看照片、不選取
   // 營位備註（只顯示在營位資訊裡）。要加備註：在這裡新增一行即可。
   var SITE_NOTES = {
@@ -596,7 +596,7 @@ document.addEventListener("DOMContentLoaded", function () {
       row.appendChild(sb);
     }
     box.appendChild(row);
-    if (hasV) {
+    if (hasV && NO_MAT.indexOf(id) === -1) {
       var note = document.createElement("p");
       note.className = "site-video-note";
       note.textContent = t("影片中地上的黑色護草墊標出營位的範圍，每片約 90×180 公分，可以用來對照大小。", "The black ground mats in the video mark the edges of the site. Each mat is about 90 × 180 cm, for scale.");
@@ -1088,6 +1088,7 @@ document.addEventListener("DOMContentLoaded", function () {
       PHOTOS = (mods[1] && mods[1].SITE_PHOTOS) || {};
       VIDEOS = (mods[2] && mods[2].SITE_VIDEOS) || [];
       SIGNS = (mods[2] && mods[2].SITE_SIGNS) || [];
+      NO_MAT = (mods[2] && mods[2].SITE_VIDEOS_NO_MAT) || [];
       buildPins();
       chooseSite(null);
       return loadMonthData(year, month);
