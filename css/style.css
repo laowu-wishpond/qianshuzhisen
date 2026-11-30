@@ -2342,3 +2342,12 @@ a.line-btn:hover { background: #05a847; color: #fff; }
 .site-sign span { display: block; margin-top: 4px; font-size: 11px; color: var(--gray); }
 .site-sign:focus-visible { outline: 2px solid var(--gold-strong, var(--gold)); outline-offset: 2px; }
 .site-video-note { margin: 8px 0 0; font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+/* 首頁：營區最新消息（2026-11-30） */
+.news-poster { max-width: 620px; }
+.news-safety { max-width: 760px; margin: 0 auto 28px; }
+.news-list { margin: 10px 0 0; padding-left: 1.3em; font-size: 14px; line-height: 1.8; color: var(--ink-soft); }
+.news-list li { margin-bottom: 4px; }
+.news-grid .eco-clip { aspect-ratio: 4 / 5; border-radius: 0; }
+.news-grid .eco-clip img { height: 100%; object-fit: cover; }
+.news-grid .news-video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #000; }
