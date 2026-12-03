@@ -2351,3 +2351,4 @@ a.line-btn:hover { background: #05a847; color: #fff; }
 .news-grid .eco-clip { aspect-ratio: 4 / 5; border-radius: 0; }
 .news-grid .eco-clip img { height: 100%; object-fit: cover; }
 .news-grid .news-video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #000; }
+@media (min-width: 861px) { .news-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
