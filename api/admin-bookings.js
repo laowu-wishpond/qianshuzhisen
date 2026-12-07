@@ -5,6 +5,7 @@
 // POST  /api/admin-bookings  { action:"block-remove", group_id }          → 解除包場
 // 兩支都需要先登入（admin_session cookie 合法）才能用。
 import { getSupabaseAdmin } from "../lib/supabase.js";
+import { fetchAll } from "../lib/fetchAll.js";
 import { getRole, maskPhone } from "../lib/adminAuth.js";
 import { sendBookingConfirmed, sendGroupConfirmed, emailConfigured } from "../lib/email.js";
 import { loadNights } from "../lib/cart.js";
@@ -258,11 +259,15 @@ export default async function handler(req, res) {
       return res.status(200).json({ bookings: merged, role });
     }
 
+    // Supabase 一次最多回 1000 列。訂單超過 1000 筆後，入住日期最晚的那些會從列表（和合計金額）消失，
+    // 所以用 fetchAll 分頁把全部抓回來。
+    const buildListQuery = () => {
     let query = supabase
       .from("bookings")
       .select("*")
       .order("booking_date", { ascending: true })
-      .order("created_at", { ascending: true });
+      .order("created_at", { ascending: true })
+      .order("id", { ascending: true });
 
     if (status === "trashed") {
       query = query.eq("trashed", true);
@@ -276,8 +281,10 @@ export default async function handler(req, res) {
       else if (status === "unverified") query = query.eq("payment_status", "paid").eq("payment_verified", false);
       else if (status && ALLOWED_STATUS.includes(status)) query = query.eq("payment_status", status);
     }
+    return query;
+    };
 
-    const { data, error } = await query;
+    const { data, error } = await fetchAll(buildListQuery);
     if (error) {
       console.error("admin-bookings GET error:", error);
       return res.status(500).json({ error: "查詢訂單失敗" });

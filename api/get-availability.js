@@ -10,6 +10,7 @@
 // 回傳每天「被佔用的營位數」：{ capacity: 35, daysInMonth, occupied: { "2026-08-05": 2 } }
 
 import { getSupabaseAdmin } from "../lib/supabase.js";
+import { fetchAll } from "../lib/fetchAll.js";
 import { SITES, isValidISODate, addDays } from "../lib/pricing.js";
 
 const MAX_RANGE_DAYS = 90;
@@ -49,12 +50,14 @@ export default async function handler(req, res) {
   // 逾時沒回報匯款的保留單先釋出，日曆上的空位才是即時的
   await supabase.rpc("expire_stale_holds");
 
-  const { data, error } = await supabase
+  // 一次最多回 1000 列；訂位多的時候 90 天可能超過，漏掉的會被誤顯示成空位，所以分頁抓完
+  const { data, error } = await fetchAll(() => supabase
     .from("booking_nights")
     .select("night_date, site_id")
     .eq("is_active", true)
     .gte("night_date", from)
-    .lte("night_date", to);
+    .lte("night_date", to)
+    .order("id", { ascending: true }));
 
   if (error) {
     console.error("get-availability error:", error);

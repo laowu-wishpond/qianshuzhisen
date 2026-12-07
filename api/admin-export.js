@@ -3,6 +3,7 @@
 // GET /api/admin-export?only=arrivals&date=2026-12-24&days=1&format=print → 列印「每日預計入客報表」（那天要進場的客人名單，days 可到 7）
 // 需要先登入後台。唯讀帳號匯出的電話會遮蔽。金額為 0 的（老闆保留／免費露營鎖營位用）不會匯出。
 import { getSupabaseAdmin } from "../lib/supabase.js";
+import { fetchAll } from "../lib/fetchAll.js";
 import { getRole, maskPhone } from "../lib/adminAuth.js";
 import { stayInfo } from "../lib/stay.js";
 
@@ -47,10 +48,10 @@ async function arrivalsReport(req, res, role) {
   const lo = from, hi = addDaysISO(last, 1);
   const supabase = getSupabaseAdmin();
   const nowIso = new Date().toISOString();
-  const { data, error } = await supabase.from("bookings").select("*")
+  const { data, error } = await fetchAll(() => supabase.from("bookings").select("*")
     .eq("trashed", false).in("payment_status", ["paid", "pending"])
     .or(`and(check_in.gte.${lo},check_in.lte.${hi}),and(check_in.is.null,booking_date.gte.${lo},booking_date.lte.${hi})`)
-    .order("customer_name", { ascending: true }).limit(2000);
+    .order("customer_name", { ascending: true }).order("id", { ascending: true }));
   if (error) {
     console.error("admin-export arrivals error:", error);
     return res.status(500).send("查詢失敗，請稍後再試");
@@ -82,8 +83,8 @@ async function arrivalsReport(req, res, role) {
   const occByDate = Object.fromEntries(dates.map((d) => [d, new Set()]));
   {
     await supabase.rpc("expire_stale_holds"); // 先釋出逾時的保留，數字才會和預約日曆一致
-    const { data: occ } = await supabase.from("booking_nights").select("site_id, night_date")
-      .eq("is_active", true).gte("night_date", from).lte("night_date", last).limit(5000);
+    const { data: occ } = await fetchAll(() => supabase.from("booking_nights").select("site_id, night_date")
+      .eq("is_active", true).gte("night_date", from).lte("night_date", last).order("id", { ascending: true }));
     for (const n of occ || []) if (occByDate[n.night_date]) occByDate[n.night_date].add(n.site_id);
   }
   const TOTAL_SITES = 35;
@@ -164,17 +165,22 @@ export default async function handler(req, res) {
   if (req.query.only === "arrivals") return arrivalsReport(req, res, role);
 
   const supabase = getSupabaseAdmin();
-  let query = supabase
-    .from("bookings")
-    .select("*")
-    .gt("total_amount", 0)
-    .eq("trashed", false)
-    .order("created_at", { ascending: true });
   const only = req.query.only;
-  if (only === "verified") query = query.eq("payment_status", "paid").eq("payment_verified", true);
-  if (only === "unpaid") query = query.eq("payment_status", "pending").is("transfer_last5", null);
+  // 一次最多回 1000 列，訂單多了會漏掉最新的，所以分頁抓完
+  const buildQuery = () => {
+    let query = supabase
+      .from("bookings")
+      .select("*")
+      .gt("total_amount", 0)
+      .eq("trashed", false)
+      .order("created_at", { ascending: true })
+      .order("id", { ascending: true });
+    if (only === "verified") query = query.eq("payment_status", "paid").eq("payment_verified", true);
+    if (only === "unpaid") query = query.eq("payment_status", "pending").is("transfer_last5", null);
+    return query;
+  };
 
-  const { data, error } = await query;
+  const { data, error } = await fetchAll(buildQuery);
   if (error) {
     console.error("admin-export error:", error);
     return res.status(500).send("匯出失敗，請稍後再試");

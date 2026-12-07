@@ -2,6 +2,7 @@
 // 後台「每日空位表」：每個營位、每一晚被誰訂走（已對帳／待對帳／待匯款），空的就是空位。
 // 資料來自 booking_nights（和預約頁同一份），所以不會和預約日曆對不上。
 import { getSupabaseAdmin } from "../lib/supabase.js";
+import { fetchAll } from "../lib/fetchAll.js";
 import { getRole, maskPhone } from "../lib/adminAuth.js";
 import { SITES, isValidISODate, addDays } from "../lib/pricing.js";
 
@@ -24,13 +25,13 @@ export default async function handler(req, res) {
   const supabase = getSupabaseAdmin();
   await supabase.rpc("expire_stale_holds");
 
-  const { data: nights, error } = await supabase
+  const { data: nights, error } = await fetchAll(() => supabase
     .from("booking_nights")
     .select("booking_id, site_id, night_date, kind")
     .eq("is_active", true)
     .gte("night_date", from)
     .lte("night_date", to)
-    .limit(5000);
+    .order("id", { ascending: true }));
   if (error) {
     console.error("admin-vacancy nights error:", error);
     return res.status(500).json({ error: "查詢空位失敗" });
