@@ -2343,12 +2343,45 @@ a.line-btn:hover { background: #05a847; color: #fff; }
 .site-sign:focus-visible { outline: 2px solid var(--gold-strong, var(--gold)); outline-offset: 2px; }
 .site-video-note { margin: 8px 0 0; font-size: 12px; color: var(--gray); line-height: 1.6; }
 
-/* 首頁：營區最新消息（2026-11-30） */
-.news-poster { max-width: 620px; }
-.news-safety { max-width: 760px; margin: 0 auto 28px; }
+/* 首頁：營區最新消息（2026-12-09 改成左右滑動的公告欄，一個框放全部公告，不再一張一張往下排） */
 .news-list { margin: 10px 0 0; padding-left: 1.3em; font-size: 14px; line-height: 1.8; color: var(--ink-soft); }
 .news-list li { margin-bottom: 4px; }
-.news-grid .eco-clip { aspect-ratio: 4 / 5; border-radius: 0; }
-.news-grid .eco-clip img { height: 100%; object-fit: cover; }
-.news-grid .news-video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #000; }
-@media (min-width: 861px) { .news-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.news-slider { position: relative; margin-top: 8px; }
+.news-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 4px 2px 6px; outline-offset: 4px; }
+.news-track::-webkit-scrollbar { display: none; }
+.news-slide { flex: 0 0 84%; max-width: 420px; scroll-snap-align: start; display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.news-slide .eco-clip { aspect-ratio: 4 / 5; border-radius: 0; flex: 0 0 auto; }
+.news-slide .eco-clip img { height: 100%; object-fit: cover; }
+.news-slide .eco-clip.is-poster { background: var(--bg-deep); }
+.news-slide .eco-clip.is-poster img { object-fit: contain; }
+.news-slide .eco-clip.is-poster:hover img { transform: none; }
+.news-slide .news-video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #000; flex: 0 0 auto; }
+.news-slide-body { padding: 18px 20px 20px; flex: 1 1 auto; }
+.news-slide-body h3 { font-size: 17px; margin-bottom: 8px; color: var(--ink); }
+.news-slide-body p { font-size: 14px; line-height: 1.75; color: var(--ink-soft); }
+.news-more { margin-top: 10px; }
+.news-more summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--gold-strong); padding: 6px 0; }
+.news-more summary:focus-visible { outline: 2px solid var(--gold-strong); outline-offset: 2px; }
+.news-checks { list-style: none; padding-left: 0; }
+.news-checks li { position: relative; padding-left: 1.5em; margin-bottom: 10px; }
+.news-checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--gold-strong); font-weight: 700; }
+.news-checks strong { display: block; color: var(--ink); }
+.news-closing { margin-top: 10px; }
+.news-nav { position: absolute; top: 34%; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(10,20,14,.62); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; z-index: 2; }
+.news-nav:hover { background: rgba(10,20,14,.85); }
+.news-nav:disabled { opacity: 0; pointer-events: none; }
+.news-nav.prev { left: 6px; }
+.news-nav.next { right: 6px; }
+.news-foot { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+.news-dots { display: flex; gap: 2px; }
+.news-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.news-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: rgba(255,255,255,.4); transition: background .2s ease, transform .2s ease; }
+.news-dot.on::before { background: var(--gold-yellow); transform: scale(1.25); }
+.news-count { font-size: 13px; color: var(--ink-muted); min-width: 4.5em; font-variant-numeric: tabular-nums; }
+@media (min-width: 600px) { .news-slide { flex-basis: calc((100% - 18px) / 2); max-width: none; } }
+@media (min-width: 861px) {
+  .news-track { gap: 20px; }
+  .news-slide { flex-basis: calc((100% - 40px) / 3); }
+  .news-nav.prev { left: -14px; }
+  .news-nav.next { right: -14px; }
+}
