@@ -1,6 +1,6 @@
 /* 全站「重要公告」大通知。要撤掉時：把下面 ENABLED 改成 false 即可（或移除各頁的 notice-banner.js）。 */
 (function () {
-  var ENABLED = true;
+  var ENABLED = false;
   var KEY = "tsf_notice_hold24_closed";
   if (!ENABLED) return;
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) { /* 無痕模式等情況，照常顯示 */ }

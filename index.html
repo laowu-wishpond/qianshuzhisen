@@ -213,6 +213,206 @@
   </div>
 </section>
 
+<section id="booking">
+  <div class="container">
+    <div style="position:relative;">
+      <img src="images/deco-booking-lantern.png" class="corner-illustration" alt="">
+      <p class="section-label reveal"><span class="lang-zh">預約方式</span><span class="lang-en" hidden>How to book</span></p><svg class="section-label-icon"><use href="#deco-flower"></use></svg>
+      <h2 class="section-title reveal"><span class="lang-zh">帶自己的帳篷來，我們準備好森林</span><span class="lang-en" hidden>Bring your own tent — we'll have the forest ready</span></h2>
+      <p class="lead reveal">
+        <span class="lang-zh">先在日曆選好入住日與退房日，再點地圖選營位，右側會自動算出每晚價格與總金額。送出申請後，我們將盡快與您聯繫確認。</span>
+        <span class="lang-en" hidden>Pick your check-in and check-out dates on the calendar, then choose a campsite on the map; nightly prices and the total appear on the right. We'll contact you to confirm once you submit a request.</span>
+      </p>
+    </div>
+
+    <div class="booking-wrap">
+      <div class="calendar-card">
+        <p class="cal-instruction">
+          <span class="lang-zh">① 請選擇入住日與退房日　② 再選營位</span>
+          <span class="lang-en" hidden>① Select your check-in and check-out dates  ② Then choose a campsite</span>
+        </p>
+        <div class="cal-header">
+          <div class="cal-nav">
+            <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="上個月 / Previous month">‹</button>
+            <strong id="calMonthLabel"></strong>
+            <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="下個月 / Next month">›</button>
+          </div>
+          <span style="font-size:13px;color:var(--gray);"><span class="lang-zh">共 35 個營位，各營位價格不同</span><span class="lang-en" hidden>35 campsites, each priced individually</span></span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend">
+          <span><span class="dot low"></span><span class="lang-zh">尚有空位</span><span class="lang-en" hidden>Available</span></span>
+          <span><span class="dot mid"></span><span class="lang-zh">快滿</span><span class="lang-en" hidden>Almost full</span></span>
+          <span><span class="dot full"></span><span class="lang-zh">已滿</span><span class="lang-en" hidden>Full</span></span>
+          <span><span class="hd-badge">假</span><span class="lang-zh">假日價（週五、週六、國定假日）</span><span class="lang-en" hidden>Holiday rate (Fri, Sat, public holidays)</span></span>
+        </div>
+        <p id="selectedDateLabel" style="margin-top:16px;font-weight:700;">
+          <span class="lang-zh">請點選入住日</span><span class="lang-en" hidden>Select your check-in date</span>
+        </p>
+        <p class="cal-hint">
+          <span class="lang-zh">先點入住日（預設住一晚，價格馬上算出來），要連住再點退房日。退房日當天早上離場，不算住一晚；連住不打折，每晚依平日或假日價計算。</span>
+          <span class="lang-en" hidden>Tap your check-in date (one night by default, with the price shown right away); tap a later date to set check-out for a longer stay. You leave on the morning of check-out, so that night isn't charged. No discount for longer stays; each night is priced as weekday or holiday.</span>
+        </p>
+
+        <div class="site-picker" id="sitePicker">
+          <h3><span class="lang-zh">選擇營位</span><span class="lang-en" hidden>Choose a campsite</span></h3>
+          <div class="site-map" id="siteMap">
+            <div class="site-map-inner">
+              <img src="images/site-map.jpg?v=20261119c" alt="露營區配置圖，可點選營位編號 / Campsite layout map, tap a site number" loading="lazy">
+              <div class="site-pins" id="sitePins"></div>
+            </div>
+          </div>
+          <div class="site-info" id="siteInfo"></div>
+          <p class="site-map-hint">
+            <span class="lang-zh">點地圖上的營位編號即可選擇；灰色代表所選日期已被預訂。手機上地圖可左右滑動。</span>
+            <span class="lang-en" hidden>Tap a site number on the map. Grey means it is already booked for your dates. On phones, swipe the map sideways.</span>
+          </p>
+          <label for="siteSelect" class="site-select-label"><span class="lang-zh">或從清單選擇營位</span><span class="lang-en" hidden>Or choose from the list</span></label>
+          <select id="siteSelect" class="site-select"></select>
+        </div>
+      </div>
+
+      <div class="calc-card">
+        <h3 style="margin-bottom:6px;"><span class="lang-zh">預約明細</span><span class="lang-en" hidden>Booking summary</span></h3>
+        <p style="font-size:13px;color:var(--gray);">
+          <span class="lang-zh">營位整塊出租，同一營位同一晚價格固定，不論帳篷數與人數。</span>
+          <span class="lang-en" hidden>Each campsite is rented as a whole plot. The price is fixed per site per night, regardless of tents or guests.</span>
+        </p>
+
+        <div style="margin:10px 0 14px;padding:12px 16px;border:2px solid #e8c26a;border-radius:12px;background:rgba(232,194,106,.12);font-size:16px;line-height:1.75;">
+          <div style="font-weight:800;margin-bottom:4px;"><span class="lang-zh">📌 訂位前請先看這兩點</span><span class="lang-en" hidden>📌 Please read these two points first</span></div>
+          <div class="lang-zh">
+            <b>① 我們賣的是「營位」，不是「帳位」。</b>一個營位一晚一個價格，不論搭幾頂帳；能搭幾頂要看您的帳篷大小（3x3 和 6x10 差很多），請看營位標示的長寬自行評估。<br>
+            <b>② 車輛可以停在營位內。</b>B1、D11 營位較小，車子可以停但會比較擠，比較適合機車、腳踏車露營；D1 可以車宿，也可以搭帳；C1～C3 可以使用露營拖車。
+          </div>
+          <div class="lang-en" hidden>
+            <b>1. We rent out whole campsites, not tent spots.</b> One price per site per night, however many tents you pitch; how many fit depends on your tent size (a 3x3 and a 6x10 are very different), so please check the length and width shown for each site.<br>
+            <b>2. Vehicles can be parked on your campsite.</b> Sites B1 and D11 are smaller — a car fits but it is a squeeze, so they suit motorcycle or bicycle camping best; site D1 works for both car camping and tents; sites C1–C3 can take camping trailers.
+          </div>
+        </div>
+
+        <div class="quote-box" id="quoteBox"></div>
+
+        <label for="tents"><span class="lang-zh">帳篷數量（依營位而定）</span><span class="lang-en" hidden>Number of tents (depends on the site)</span></label>
+        <select id="tents"><option value="1">1</option></select>
+
+        <label for="people"><span class="lang-zh">總人數（僅供營地準備，不影響價格）</span><span class="lang-en" hidden>Total guests (for our preparation only; doesn't affect price)</span></label>
+        <input type="number" id="people" value="2" min="1" max="60">
+
+        <label class="early-label" for="earlyArrival">
+          <input type="checkbox" id="earlyArrival" disabled>
+          <span>
+            <span class="lang-zh">加訂夜衝（前一晚 18:00～22:00 進場）</span>
+            <span class="lang-en" hidden>Add early arrival (check in the evening before, 18:00–22:00)</span>
+            <small id="earlyNote"></small>
+          </span>
+        </label>
+
+        <div class="calc-total">
+          <span><span class="lang-zh">預估總金額</span><span class="lang-en" hidden>Estimated total</span></span>
+          <span class="amount" id="totalOut">NT$0</span>
+        </div>
+
+        <div style="margin-top:18px;padding:14px 16px;border:2px dashed #e8c26a;border-radius:12px;background:rgba(255,244,214,.08);">
+          <div style="font-weight:700;margin-bottom:6px;"><span class="lang-zh">🛒 想一次訂好幾個營位／好幾段日期？</span><span class="lang-en" hidden>🛒 Booking several sites or date ranges?</span></div>
+          <div style="font-size:15px;opacity:.92;margin-bottom:10px;"><span class="lang-zh">先「加入購物車」，再選下一個營位或日期，最後到購物車<b>一次結帳、一次匯款</b>。加入購物車不會先保留營位，結帳送出才會保留。</span><span class="lang-en" hidden>Tap “Add to cart”, then pick the next site or dates, and <b>check out and pay once</b> from the cart. Adding to the cart does not hold the site — it's held when you submit the order.</span></div>
+          <button type="button" id="addToCartBtn" class="btn btn-outline" style="width:100%;"><span class="lang-zh">＋ 加入購物車</span><span class="lang-en" hidden>＋ Add to cart</span></button>
+          <p id="cartAddMsg" style="margin:10px 0 0;font-weight:600;"></p>
+        </div>
+
+        <form id="bookingForm" style="margin-top:24px;">
+          <label for="name"><span class="lang-zh">姓名</span><span class="lang-en" hidden>Name</span></label>
+          <input type="text" id="name" required>
+          <label for="phone" style="margin-top:10px;"><span class="lang-zh">聯絡電話</span><span class="lang-en" hidden>Phone</span></label>
+          <input type="tel" id="phone" required>
+          <label for="email" style="margin-top:10px;">
+            <span class="lang-zh">Email（選填，線上刷卡會用到收據通知）</span>
+            <span class="lang-en" hidden>Email (optional — used for card payment receipts)</span>
+          </label>
+          <input type="email" id="email">
+
+          <label style="margin-top:14px;display:block;"><span class="lang-zh">付款方式</span><span class="lang-en" hidden>Payment method</span></label>
+          <label style="font-weight:400;display:flex;align-items:center;gap:6px;margin-top:6px;">
+            <input type="radio" name="paymentMethod" value="bank_transfer" checked>
+            <span class="lang-zh">銀行匯款</span><span class="lang-en" hidden>Bank transfer</span>
+          </label>
+          <label style="display:none;font-weight:400;display:flex;align-items:center;gap:6px;margin-top:4px;">
+            <input type="radio" name="paymentMethod" value="ecpay">
+            <span class="lang-zh">線上刷卡（綠界，測試中）</span><span class="lang-en" hidden>Card payment (ECPay, test mode)</span>
+          </label>
+          <label style="display:none;font-weight:400;display:flex;align-items:center;gap:6px;margin-top:4px;">
+            <input type="radio" name="paymentMethod" value="linepay">
+            <span class="lang-zh">LINE Pay（測試中）</span><span class="lang-en" hidden>LINE Pay (test mode)</span>
+          </label>
+
+          <p style="font-size:13px;opacity:.85;margin:14px 0 0;line-height:1.7;"><span class="lang-zh">📌 取消與退款：付款後取消，入住前 14 天以上退 100%、7～13 天退 60%、3～6 天退 40%、2 天內不退（有退款時另扣手續費 NT$30）。可到「查詢訂單」頁自行取消，詳見<a href="terms.html">服務條款與退訂政策</a>。</span><span class="lang-en" hidden>📌 Refunds after payment: 14+ days before arrival 100%, 7–13 days 60%, 3–6 days 40%, within 2 days none (NT$30 fee when refunded). Cancel yourself on the "Check booking" page. See the <a href="terms.html">Terms</a>.</span></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">
+            <span class="lang-zh">只訂這一個，直接送出預約申請</span><span class="lang-en" hidden>Book just this one — submit now</span>
+          </button>
+        </form>
+
+        <p id="bookingResult" style="margin-top:14px;font-weight:600;"></p>
+
+        <div class="notice" id="bankTransferNotice">
+          <span class="lang-zh">
+            送出後我們會透過電話或簡訊與您確認訂位。確認後請匯款至以下帳戶完成付款：<br>
+            中國信託（822）敦北分行<br>
+            帳號：015536772101<br>
+            戶名：林長南<br>
+            匯款完成後請告知末五碼，以利核對訂位。
+          </span>
+          <span class="lang-en" hidden>
+            We'll confirm your booking by phone or text after you submit. Once confirmed, please transfer payment to:<br>
+            CTBC Bank (822), Dunbei Branch<br>
+            Account: 015536772101<br>
+            Account name: Lin Chang-Nan<br>
+            Please share the last 5 digits of the transfer reference so we can match it to your booking.
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="site-pricing reveal">
+      <p class="section-label"><span class="lang-zh">收費價格</span><span class="lang-en" hidden>Rates</span></p>
+      <h3 class="site-pricing-title"><span class="lang-zh">營位價目表（含夜衝）</span><span class="lang-en" hidden>Campsite rates (incl. early arrival)</span></h3>
+      <p class="site-pricing-lead">
+        <span class="lang-zh">營位採「整塊出租」，價格為每個營位／晚。平日為週日至週四，假日為週五、週六及國定假日。點圖可以放大。露營車建議選擇 C1。</span>
+        <span class="lang-en" hidden>Campsites are rented as a whole plot; prices are per campsite, per night. Weekdays are Sunday–Thursday; holidays are Friday, Saturday and public holidays. Tap the image to enlarge. C1 is recommended for motorhomes / RVs.</span>
+      </p>
+    </div>
+    <figure class="site-price-feature reveal">
+      <button type="button" class="eco-clip" data-image="images/site-price-table.jpg?v=20261127a" aria-label="放大觀看：營位價目表 / Enlarge: campsite rate table">
+        <img src="images/site-price-table.jpg?v=20261127a" alt="營位價目表，列出 A 至 D 四區共 35 個營位的尺寸、可搭帳數與平日、假日、夜衝價格" loading="lazy">
+        <span class="eco-clip-label"><span class="lang-zh">點擊放大</span><span class="lang-en" hidden>Tap to enlarge</span></span>
+      </button>
+    </figure>
+    <div class="site-maps">
+      <figure class="reveal">
+        <button type="button" class="eco-clip" data-image="images/site-map.jpg?v=20261119c" aria-label="放大觀看：露營區配置圖 / Enlarge: campsite layout map">
+          <img src="images/site-map.jpg?v=20261119c" alt="千樹之森露營區配置圖，標示 A 至 D 四區營位、入口、停車場與浴廁位置" loading="lazy">
+          <span class="eco-clip-label"><span class="lang-zh">點擊放大</span><span class="lang-en" hidden>Tap to enlarge</span></span>
+        </button>
+        <figcaption>
+          <strong><span class="lang-zh">露營區配置圖</span><span class="lang-en" hidden>Campsite layout map</span></strong>
+          <span class="lang-zh">A 松風區、B 松嵐區、C 松韻區、D 松影區，共 4 區，梯田式地形散布在林間。</span>
+          <span class="lang-en" hidden>Four zones — A, B, C and D — laid out as terraces across the forest.</span>
+        </figcaption>
+      </figure>
+      <figure class="reveal">
+        <button type="button" class="eco-clip" data-image="images/site-size-table.jpg?v=20261127a" aria-label="放大觀看：營位尺寸一覽表 / Enlarge: campsite size table">
+          <img src="images/site-size-table.jpg?v=20261127a" alt="營位尺寸一覽表，列出 A 至 D 四區共 35 個營位的長寬與參考面積" loading="lazy">
+          <span class="eco-clip-label"><span class="lang-zh">點擊放大</span><span class="lang-en" hidden>Tap to enlarge</span></span>
+        </button>
+        <figcaption>
+          <strong><span class="lang-zh">營位尺寸一覽表</span><span class="lang-en" hidden>Campsite size table</span></strong>
+          <span class="lang-zh">每個營位大小不同，尺寸為現場丈量的參考值，實際可搭帳範圍以現場為準。</span>
+          <span class="lang-en" hidden>Every campsite is a different size. Dimensions are on-site reference measurements; the actual tent area is confirmed on site.</span>
+        </figcaption>
+      </figure>
+    </div>
+    <img src="images/deco-booking-sign.png" alt="" class="corner-illustration-static" style="width:170px;">
+  </div>
+</section>
+
 <section class="section-critters">
   <svg class="critter critter-tree" style="left:10px; top:6%; width:69px;"><use href="#critter-tree2"></use></svg><svg class="critter critter-tree" style="left:4px; top:26%; width:92px;"><use href="#critter-tree1"></use></svg><svg class="critter critter-firefly" style="left:28px; top:50%; width:60px;"><use href="#critter-firefly"></use></svg><svg class="critter critter-tree" style="left:8px; top:72%; width:110px;"><use href="#critter-tree5"></use></svg><svg class="critter critter-firefly" style="right:30px; top:14%; width:60px;"><use href="#critter-firefly"></use></svg><svg class="critter critter-tree" style="right:6px; top:38%; width:97px;"><use href="#critter-tree3"></use></svg><svg class="critter critter-tree" style="right:34px; top:66%; width:74px;"><use href="#critter-tree1"></use></svg><svg class="critter critter-ladybug" style="right:10px; top:86%; width:55px;"><use href="#critter-ladybug"></use></svg>
   <svg class="page-deco" style="left:-10px; top:-10px; width:230px;"><use href="#deco-vine"></use></svg>
@@ -1017,206 +1217,6 @@
         </figcaption>
       </figure>
     </div>
-  </div>
-</section>
-
-<section id="booking">
-  <div class="container">
-    <div style="position:relative;">
-      <img src="images/deco-booking-lantern.png" class="corner-illustration" alt="">
-      <p class="section-label reveal"><span class="lang-zh">預約方式</span><span class="lang-en" hidden>How to book</span></p><svg class="section-label-icon"><use href="#deco-flower"></use></svg>
-      <h2 class="section-title reveal"><span class="lang-zh">帶自己的帳篷來，我們準備好森林</span><span class="lang-en" hidden>Bring your own tent — we'll have the forest ready</span></h2>
-      <p class="lead reveal">
-        <span class="lang-zh">先在日曆選好入住日與退房日，再點地圖選營位，右側會自動算出每晚價格與總金額。送出申請後，我們將盡快與您聯繫確認。</span>
-        <span class="lang-en" hidden>Pick your check-in and check-out dates on the calendar, then choose a campsite on the map; nightly prices and the total appear on the right. We'll contact you to confirm once you submit a request.</span>
-      </p>
-    </div>
-
-    <div class="booking-wrap">
-      <div class="calendar-card">
-        <p class="cal-instruction">
-          <span class="lang-zh">① 請選擇入住日與退房日　② 再選營位</span>
-          <span class="lang-en" hidden>① Select your check-in and check-out dates  ② Then choose a campsite</span>
-        </p>
-        <div class="cal-header">
-          <div class="cal-nav">
-            <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="上個月 / Previous month">‹</button>
-            <strong id="calMonthLabel"></strong>
-            <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="下個月 / Next month">›</button>
-          </div>
-          <span style="font-size:13px;color:var(--gray);"><span class="lang-zh">共 35 個營位，各營位價格不同</span><span class="lang-en" hidden>35 campsites, each priced individually</span></span>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="legend">
-          <span><span class="dot low"></span><span class="lang-zh">尚有空位</span><span class="lang-en" hidden>Available</span></span>
-          <span><span class="dot mid"></span><span class="lang-zh">快滿</span><span class="lang-en" hidden>Almost full</span></span>
-          <span><span class="dot full"></span><span class="lang-zh">已滿</span><span class="lang-en" hidden>Full</span></span>
-          <span><span class="hd-badge">假</span><span class="lang-zh">假日價（週五、週六、國定假日）</span><span class="lang-en" hidden>Holiday rate (Fri, Sat, public holidays)</span></span>
-        </div>
-        <p id="selectedDateLabel" style="margin-top:16px;font-weight:700;">
-          <span class="lang-zh">請點選入住日</span><span class="lang-en" hidden>Select your check-in date</span>
-        </p>
-        <p class="cal-hint">
-          <span class="lang-zh">先點入住日（預設住一晚，價格馬上算出來），要連住再點退房日。退房日當天早上離場，不算住一晚；連住不打折，每晚依平日或假日價計算。</span>
-          <span class="lang-en" hidden>Tap your check-in date (one night by default, with the price shown right away); tap a later date to set check-out for a longer stay. You leave on the morning of check-out, so that night isn't charged. No discount for longer stays; each night is priced as weekday or holiday.</span>
-        </p>
-
-        <div class="site-picker" id="sitePicker">
-          <h3><span class="lang-zh">選擇營位</span><span class="lang-en" hidden>Choose a campsite</span></h3>
-          <div class="site-map" id="siteMap">
-            <div class="site-map-inner">
-              <img src="images/site-map.jpg?v=20261119c" alt="露營區配置圖，可點選營位編號 / Campsite layout map, tap a site number" loading="lazy">
-              <div class="site-pins" id="sitePins"></div>
-            </div>
-          </div>
-          <div class="site-info" id="siteInfo"></div>
-          <p class="site-map-hint">
-            <span class="lang-zh">點地圖上的營位編號即可選擇；灰色代表所選日期已被預訂。手機上地圖可左右滑動。</span>
-            <span class="lang-en" hidden>Tap a site number on the map. Grey means it is already booked for your dates. On phones, swipe the map sideways.</span>
-          </p>
-          <label for="siteSelect" class="site-select-label"><span class="lang-zh">或從清單選擇營位</span><span class="lang-en" hidden>Or choose from the list</span></label>
-          <select id="siteSelect" class="site-select"></select>
-        </div>
-      </div>
-
-      <div class="calc-card">
-        <h3 style="margin-bottom:6px;"><span class="lang-zh">預約明細</span><span class="lang-en" hidden>Booking summary</span></h3>
-        <p style="font-size:13px;color:var(--gray);">
-          <span class="lang-zh">營位整塊出租，同一營位同一晚價格固定，不論帳篷數與人數。</span>
-          <span class="lang-en" hidden>Each campsite is rented as a whole plot. The price is fixed per site per night, regardless of tents or guests.</span>
-        </p>
-
-        <div style="margin:10px 0 14px;padding:12px 16px;border:2px solid #e8c26a;border-radius:12px;background:rgba(232,194,106,.12);font-size:16px;line-height:1.75;">
-          <div style="font-weight:800;margin-bottom:4px;"><span class="lang-zh">📌 訂位前請先看這兩點</span><span class="lang-en" hidden>📌 Please read these two points first</span></div>
-          <div class="lang-zh">
-            <b>① 我們賣的是「營位」，不是「帳位」。</b>一個營位一晚一個價格，不論搭幾頂帳；能搭幾頂要看您的帳篷大小（3x3 和 6x10 差很多），請看營位標示的長寬自行評估。<br>
-            <b>② 車輛可以停在營位內。</b>B1、D11 營位較小，車子可以停但會比較擠，比較適合機車、腳踏車露營；D1 可以車宿，也可以搭帳；C1～C3 可以使用露營拖車。
-          </div>
-          <div class="lang-en" hidden>
-            <b>1. We rent out whole campsites, not tent spots.</b> One price per site per night, however many tents you pitch; how many fit depends on your tent size (a 3x3 and a 6x10 are very different), so please check the length and width shown for each site.<br>
-            <b>2. Vehicles can be parked on your campsite.</b> Sites B1 and D11 are smaller — a car fits but it is a squeeze, so they suit motorcycle or bicycle camping best; site D1 works for both car camping and tents; sites C1–C3 can take camping trailers.
-          </div>
-        </div>
-
-        <div class="quote-box" id="quoteBox"></div>
-
-        <label for="tents"><span class="lang-zh">帳篷數量（依營位而定）</span><span class="lang-en" hidden>Number of tents (depends on the site)</span></label>
-        <select id="tents"><option value="1">1</option></select>
-
-        <label for="people"><span class="lang-zh">總人數（僅供營地準備，不影響價格）</span><span class="lang-en" hidden>Total guests (for our preparation only; doesn't affect price)</span></label>
-        <input type="number" id="people" value="2" min="1" max="60">
-
-        <label class="early-label" for="earlyArrival">
-          <input type="checkbox" id="earlyArrival" disabled>
-          <span>
-            <span class="lang-zh">加訂夜衝（前一晚 18:00～22:00 進場）</span>
-            <span class="lang-en" hidden>Add early arrival (check in the evening before, 18:00–22:00)</span>
-            <small id="earlyNote"></small>
-          </span>
-        </label>
-
-        <div class="calc-total">
-          <span><span class="lang-zh">預估總金額</span><span class="lang-en" hidden>Estimated total</span></span>
-          <span class="amount" id="totalOut">NT$0</span>
-        </div>
-
-        <div style="margin-top:18px;padding:14px 16px;border:2px dashed #e8c26a;border-radius:12px;background:rgba(255,244,214,.08);">
-          <div style="font-weight:700;margin-bottom:6px;"><span class="lang-zh">🛒 想一次訂好幾個營位／好幾段日期？</span><span class="lang-en" hidden>🛒 Booking several sites or date ranges?</span></div>
-          <div style="font-size:15px;opacity:.92;margin-bottom:10px;"><span class="lang-zh">先「加入購物車」，再選下一個營位或日期，最後到購物車<b>一次結帳、一次匯款</b>。加入購物車不會先保留營位，結帳送出才會保留。</span><span class="lang-en" hidden>Tap “Add to cart”, then pick the next site or dates, and <b>check out and pay once</b> from the cart. Adding to the cart does not hold the site — it's held when you submit the order.</span></div>
-          <button type="button" id="addToCartBtn" class="btn btn-outline" style="width:100%;"><span class="lang-zh">＋ 加入購物車</span><span class="lang-en" hidden>＋ Add to cart</span></button>
-          <p id="cartAddMsg" style="margin:10px 0 0;font-weight:600;"></p>
-        </div>
-
-        <form id="bookingForm" style="margin-top:24px;">
-          <label for="name"><span class="lang-zh">姓名</span><span class="lang-en" hidden>Name</span></label>
-          <input type="text" id="name" required>
-          <label for="phone" style="margin-top:10px;"><span class="lang-zh">聯絡電話</span><span class="lang-en" hidden>Phone</span></label>
-          <input type="tel" id="phone" required>
-          <label for="email" style="margin-top:10px;">
-            <span class="lang-zh">Email（選填，線上刷卡會用到收據通知）</span>
-            <span class="lang-en" hidden>Email (optional — used for card payment receipts)</span>
-          </label>
-          <input type="email" id="email">
-
-          <label style="margin-top:14px;display:block;"><span class="lang-zh">付款方式</span><span class="lang-en" hidden>Payment method</span></label>
-          <label style="font-weight:400;display:flex;align-items:center;gap:6px;margin-top:6px;">
-            <input type="radio" name="paymentMethod" value="bank_transfer" checked>
-            <span class="lang-zh">銀行匯款</span><span class="lang-en" hidden>Bank transfer</span>
-          </label>
-          <label style="display:none;font-weight:400;display:flex;align-items:center;gap:6px;margin-top:4px;">
-            <input type="radio" name="paymentMethod" value="ecpay">
-            <span class="lang-zh">線上刷卡（綠界，測試中）</span><span class="lang-en" hidden>Card payment (ECPay, test mode)</span>
-          </label>
-          <label style="display:none;font-weight:400;display:flex;align-items:center;gap:6px;margin-top:4px;">
-            <input type="radio" name="paymentMethod" value="linepay">
-            <span class="lang-zh">LINE Pay（測試中）</span><span class="lang-en" hidden>LINE Pay (test mode)</span>
-          </label>
-
-          <p style="font-size:13px;opacity:.85;margin:14px 0 0;line-height:1.7;"><span class="lang-zh">📌 取消與退款：付款後取消，入住前 14 天以上退 100%、7～13 天退 60%、3～6 天退 40%、2 天內不退（有退款時另扣手續費 NT$30）。可到「查詢訂單」頁自行取消，詳見<a href="terms.html">服務條款與退訂政策</a>。</span><span class="lang-en" hidden>📌 Refunds after payment: 14+ days before arrival 100%, 7–13 days 60%, 3–6 days 40%, within 2 days none (NT$30 fee when refunded). Cancel yourself on the "Check booking" page. See the <a href="terms.html">Terms</a>.</span></p>
-          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">
-            <span class="lang-zh">只訂這一個，直接送出預約申請</span><span class="lang-en" hidden>Book just this one — submit now</span>
-          </button>
-        </form>
-
-        <p id="bookingResult" style="margin-top:14px;font-weight:600;"></p>
-
-        <div class="notice" id="bankTransferNotice">
-          <span class="lang-zh">
-            送出後我們會透過電話或簡訊與您確認訂位。確認後請匯款至以下帳戶完成付款：<br>
-            中國信託（822）敦北分行<br>
-            帳號：015536772101<br>
-            戶名：林長南<br>
-            匯款完成後請告知末五碼，以利核對訂位。
-          </span>
-          <span class="lang-en" hidden>
-            We'll confirm your booking by phone or text after you submit. Once confirmed, please transfer payment to:<br>
-            CTBC Bank (822), Dunbei Branch<br>
-            Account: 015536772101<br>
-            Account name: Lin Chang-Nan<br>
-            Please share the last 5 digits of the transfer reference so we can match it to your booking.
-          </span>
-        </div>
-      </div>
-    </div>
-    <div class="site-pricing reveal">
-      <p class="section-label"><span class="lang-zh">收費價格</span><span class="lang-en" hidden>Rates</span></p>
-      <h3 class="site-pricing-title"><span class="lang-zh">營位價目表（含夜衝）</span><span class="lang-en" hidden>Campsite rates (incl. early arrival)</span></h3>
-      <p class="site-pricing-lead">
-        <span class="lang-zh">營位採「整塊出租」，價格為每個營位／晚。平日為週日至週四，假日為週五、週六及國定假日。點圖可以放大。露營車建議選擇 C1。</span>
-        <span class="lang-en" hidden>Campsites are rented as a whole plot; prices are per campsite, per night. Weekdays are Sunday–Thursday; holidays are Friday, Saturday and public holidays. Tap the image to enlarge. C1 is recommended for motorhomes / RVs.</span>
-      </p>
-    </div>
-    <figure class="site-price-feature reveal">
-      <button type="button" class="eco-clip" data-image="images/site-price-table.jpg?v=20261127a" aria-label="放大觀看：營位價目表 / Enlarge: campsite rate table">
-        <img src="images/site-price-table.jpg?v=20261127a" alt="營位價目表，列出 A 至 D 四區共 35 個營位的尺寸、可搭帳數與平日、假日、夜衝價格" loading="lazy">
-        <span class="eco-clip-label"><span class="lang-zh">點擊放大</span><span class="lang-en" hidden>Tap to enlarge</span></span>
-      </button>
-    </figure>
-    <div class="site-maps">
-      <figure class="reveal">
-        <button type="button" class="eco-clip" data-image="images/site-map.jpg?v=20261119c" aria-label="放大觀看：露營區配置圖 / Enlarge: campsite layout map">
-          <img src="images/site-map.jpg?v=20261119c" alt="千樹之森露營區配置圖，標示 A 至 D 四區營位、入口、停車場與浴廁位置" loading="lazy">
-          <span class="eco-clip-label"><span class="lang-zh">點擊放大</span><span class="lang-en" hidden>Tap to enlarge</span></span>
-        </button>
-        <figcaption>
-          <strong><span class="lang-zh">露營區配置圖</span><span class="lang-en" hidden>Campsite layout map</span></strong>
-          <span class="lang-zh">A 松風區、B 松嵐區、C 松韻區、D 松影區，共 4 區，梯田式地形散布在林間。</span>
-          <span class="lang-en" hidden>Four zones — A, B, C and D — laid out as terraces across the forest.</span>
-        </figcaption>
-      </figure>
-      <figure class="reveal">
-        <button type="button" class="eco-clip" data-image="images/site-size-table.jpg?v=20261127a" aria-label="放大觀看：營位尺寸一覽表 / Enlarge: campsite size table">
-          <img src="images/site-size-table.jpg?v=20261127a" alt="營位尺寸一覽表，列出 A 至 D 四區共 35 個營位的長寬與參考面積" loading="lazy">
-          <span class="eco-clip-label"><span class="lang-zh">點擊放大</span><span class="lang-en" hidden>Tap to enlarge</span></span>
-        </button>
-        <figcaption>
-          <strong><span class="lang-zh">營位尺寸一覽表</span><span class="lang-en" hidden>Campsite size table</span></strong>
-          <span class="lang-zh">每個營位大小不同，尺寸為現場丈量的參考值，實際可搭帳範圍以現場為準。</span>
-          <span class="lang-en" hidden>Every campsite is a different size. Dimensions are on-site reference measurements; the actual tent area is confirmed on site.</span>
-        </figcaption>
-      </figure>
-    </div>
-    <img src="images/deco-booking-sign.png" alt="" class="corner-illustration-static" style="width:170px;">
   </div>
 </section>
 
